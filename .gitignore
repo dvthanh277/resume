@@ -45,3 +45,6 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+# macOS resource forks (external drives)
+._*

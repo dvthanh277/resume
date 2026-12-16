@@ -2,15 +2,15 @@
   "name": "resume",
   "version": "1.0.0",
   "description": "Resume Do Van Thanh",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "gulp",
+    "build": "gulp build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dvthanh277/resume.git"
   },
-  "author": "",
+  "author": "Do Van Thanh",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/dvthanh277/resume/issues"
@@ -26,5 +26,6 @@
   },
   "devDependencies": {
     "browser-sync": "^2.29.3"
-  }
+  },
+  "private": true
 }

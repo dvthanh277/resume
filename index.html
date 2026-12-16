@@ -2,274 +2,460 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Do Van Thanh</title>
+    <title>Do Van Thanh – Frontend Developer</title>
+    <meta
+      name="description"
+      content="Do Van Thanh – Frontend Developer from Vung Tau, Vietnam with experience building websites and apps using HTML, CSS, JavaScript, ReactJS and React Native."
+    />
+    <meta name="author" content="Do Van Thanh" />
+    <meta name="theme-color" content="#111418" />
+    <link rel="canonical" href="https://dvthanh277.github.io/resume/" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Do Van Thanh – Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend Developer building websites and apps with HTML, CSS, JavaScript and ReactJS."
+    />
+    <meta property="og:url" content="https://dvthanh277.github.io/resume/" />
+    <meta
+      property="og:image"
+      content="https://dvthanh277.github.io/resume/images/avabio.png"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Do Van Thanh",
+        "jobTitle": "Frontend Developer",
+        "url": "https://dvthanh277.github.io/resume/",
+        "email": "mailto:dvthanh277@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Ba Ria - Vung Tau",
+          "addressCountry": "VN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/do-van-thanh/",
+          "https://github.com/dvthanh277"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;700&display=swap"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
     />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
     <link rel="stylesheet" href="./css/layout.css" />
   </head>
 
   <body>
-    <header class="header desktop">
-      <h1 class="header_logo">
-        <a href="#"><img src="./images/avabio.png" alt="" /></a>
-      </h1>
-      <h2 class="header_name">Van Thanh</h2>
-      <nav>
-        <ul class="header_menu">
-          <li><a class="active" href="#home">Home</a></li>
-          <li><a href="#about">About me</a></li>
-          <li><a href="#experience">EXPERIENCE</a></li>
-          <li><a href="#skills">SKILLS</a></li>
-          <li><a href="#works">WORKS</a></li>
-          <li><a href="#contact">CONTACT</a></li>
-        </ul>
-      </nav>
-      <div class="footer">
-        <ul class="footer_social">
-          <li>
-            <a href="https://www.linkedin.com/in/do-van-thanh/" target="_blank">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/dvthanh277" target="_blank">
-              <i class="fab fa-github"></i>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/van.Thanh277" target="_blank">
-              <i class="fab fa-facebook-f"></i>
-            </a>
-          </li>
-        </ul>
-        <p class="footer_copyright">© Van Thanh</p>
+    <a class="skip_link" href="#content">Skip to content</a>
+
+    <header class="header" id="header">
+      <a class="header_logo" href="#home" aria-label="Back to top">
+        <img
+          src="./images/avabio.webp"
+          alt="Do Van Thanh"
+          width="120"
+          height="120"
+        />
+      </a>
+      <p class="header_name">Van Thanh</p>
+
+      <button
+        class="header_toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="header_nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="header_nav" id="header_nav">
+        <nav aria-label="Main">
+          <ul class="header_menu">
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#about">About me</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer">
+          <ul class="footer_social">
+            <li>
+              <a
+                href="https://www.linkedin.com/in/do-van-thanh/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/dvthanh277"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/van.Thanh277"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+          <p class="footer_copyright">
+            © <span class="current-year">2026</span> Van Thanh
+          </p>
+        </div>
       </div>
     </header>
-    <div id="content">
+
+    <main id="content">
       <section id="home">
         <div class="wrapper">
           <div class="home_text" data-aos="fade-down">
-            <h2 class="home_title">
+            <h1 class="home_title">
               Hi,
-              <span class="title_style"> My name is <br />DO VAN THANH</span>
-            </h2>
-            <p class="home_subtitle">I'm a <span id="text_typing"></span></p>
+              <span class="title_style">My name is <br />DO VAN THANH</span>
+            </h1>
+            <p class="home_subtitle">
+              I'm a <span id="text_typing">Frontend Developer.</span>
+            </p>
             <p class="home_thanks">Thank you for visiting my profile.</p>
             <a href="#about" class="home_link"
-              >A little about me <i class="fa-solid fa-arrow-right"></i
+              >A little about me
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
             ></a>
           </div>
           <div class="home_image" data-aos="fade-left">
-            <img src="./images/avabio.png" alt="" />
+            <img
+              src="./images/avabio.webp"
+              alt="Portrait of Do Van Thanh"
+              width="800"
+              height="800"
+              fetchpriority="high"
+            />
           </div>
         </div>
         <div class="home_mouse_icon">
-          <a href="#about">
-            <i class="fa-solid fa-angles-down"></i>
+          <a href="#about" aria-label="Scroll to About me">
+            <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
           </a>
         </div>
       </section>
+
       <section id="about">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <h2 class="section_title_bg">About me</h2>
-            <h3 class="section_title_main">About Me</h3>
+            <div class="section_title_bg" aria-hidden="true">About me</div>
+            <h2 class="section_title_main">About Me</h2>
           </div>
           <div class="section_content">
             <div class="box1">
-              <img src="./images/ava.png" alt="" />
+              <img
+                src="./images/ava.webp"
+                alt="Do Van Thanh"
+                width="800"
+                height="819"
+                loading="lazy"
+              />
             </div>
             <div class="box2">
-              <p class="text_title">Hello !!!</p>
+              <p class="text_title">Hello!</p>
               <p class="text">
-                I’m Do Van Thanh, <span id="old">27</span> years old. I live in
-                Vung Tau, Vietnam. I graduated from Ba Ria Vung Tau University.
-                I’m working as a Frontend Developer with over
-                <span id="years-ex">3</span> years experience developing
-                different websites, apps and implementing them — from landing
-                pages to big projects, mostly using
-                HTML/CSS/Javascript/ReactJS...
+                I’m Do Van Thanh, <span id="old">30</span> years old, living in
+                Vung Tau, Vietnam. I graduated in Information Technology from Ba
+                Ria - Vung Tau University. I’m a Frontend Developer with over
+                <span id="years-ex">8</span> years of experience building
+                websites and apps — from landing pages to large projects —
+                mostly with HTML, CSS, JavaScript and ReactJS.
               </p>
               <a
                 href="./cv/Do_Van_Thanh_CV_Frontend_Developer.pdf"
                 download
                 class="primary_button download_cv_btn"
               >
-                <i class="fa-solid fa-download"></i>
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
                 <span>Download CV</span>
               </a>
             </div>
           </div>
         </div>
       </section>
+
       <section id="experience" class="experience">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <h2 class="section_title_bg">experience</h2>
-            <h3 class="section_title_main">experience</h3>
+            <div class="section_title_bg" aria-hidden="true">experience</div>
+            <h2 class="section_title_main">experience</h2>
           </div>
           <div class="section_content">
-            <div class="experience_box">
-              <p class="experience_time">4/2022 - Present</p>
-              <p class="experience_company">Aiara Corp</p>
-              <p class="experience_position">Frontend Developer</p>
-              <div class="experience_des">
-                <p class="main_des">Main responsibilities:</p>
-                <ul>
+            <ol class="timeline">
+              <li class="experience_box">
+                <p class="experience_time">4/2022 - Present</p>
+                <h3 class="experience_company">Aiara Corp</h3>
+                <p class="experience_position">Frontend Developer</p>
+                <ul class="experience_des">
                   <li>
-                    - Development Website, App of Korea. Build a Website from
-                    Zeplin, Figma, Photoshop design using Html, Css, Javascript,
-                    Sass, Vanilla JavaScript, Json, ReactJs, React-Native.
+                    Developed websites and mobile apps for Korean clients,
+                    turning Zeplin, Figma and Photoshop designs into interfaces
+                    with HTML, CSS/Sass, JavaScript, ReactJS and React Native.
                   </li>
                   <li>
-                    - Integration API to update data and perform functions on
-                    the website, app.
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="experience_box">
-              <p class="experience_time">1/2021 - 3/2022</p>
-              <p class="experience_company">Hutchison Ports SITV</p>
-              <p class="experience_position">Software Development Engineer</p>
-              <div class="experience_des">
-                <p class="main_des">Main responsibilities:</p>
-                <ul>
-                  <li>
-                    - Development of internal website & software of Hutchison
-                    Ports.
-                  </li>
-                  <li>
-                    - Integration API to update data and perform functions user
-                    interface using AngularJs framework, Html, Css, Jquery,
-                    Sass, Bootstrap, Json.
-                  </li>
-                  <li>- Support users, update and fix bugs.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="experience_box">
-              <p class="experience_time">12/2018 - 12/2020</p>
-              <p class="experience_company">SEEC Viet Nam</p>
-              <p class="experience_position">Frontend Developer</p>
-              <div class="experience_des">
-                <p class="main_des">Main responsibilities:</p>
-                <ul>
-                  <li>
-                    - Development landing page website of Japan. Build a Web
-                    page from Photoshop (Psd) files using Html/Pug, Css/Sass,
-                    Js/Jquery, PHP.
-                  </li>
-                  <li>
-                    - Update to the Web page the images as well as the text
-                    provided by the customer text.
+                    Integrated APIs to load and update data and power features
+                    across the websites and apps.
                   </li>
                 </ul>
-              </div>
-            </div>
-            <div class="experience_box">
-              <p class="experience_time"></p>
-              <p class="experience_company">Freelancer</p>
-              <p class="experience_position"></p>
-              <div class="experience_des">
-                <p class="main_des">Main responsibilities:</p>
-                <ul>
+              </li>
+              <li class="experience_box">
+                <p class="experience_time">1/2021 - 3/2022</p>
+                <h3 class="experience_company">Hutchison Ports SITV</h3>
+                <p class="experience_position">Software Development Engineer</p>
+                <ul class="experience_des">
                   <li>
-                    - Build websites from designs according to client
-                    requirements
+                    Built and maintained internal websites and software for
+                    Hutchison Ports.
+                  </li>
+                  <li>
+                    Integrated APIs and built user interfaces with AngularJS,
+                    HTML, CSS/Sass, jQuery and Bootstrap.
+                  </li>
+                  <li>Supported users, shipped updates and fixed bugs.</li>
+                </ul>
+              </li>
+              <li class="experience_box">
+                <p class="experience_time">12/2018 - 12/2020</p>
+                <h3 class="experience_company">SEEC Viet Nam</h3>
+                <p class="experience_position">Frontend Developer</p>
+                <ul class="experience_des">
+                  <li>
+                    Built landing pages for Japanese clients from Photoshop
+                    (PSD) designs using HTML/Pug, CSS/Sass, JavaScript/jQuery
+                    and PHP.
+                  </li>
+                  <li>
+                    Updated site images and content based on client requests.
                   </li>
                 </ul>
-              </div>
-            </div>
+              </li>
+              <li class="experience_box">
+                <p class="experience_time">Ongoing</p>
+                <h3 class="experience_company">Freelancer</h3>
+                <p class="experience_position">Frontend Developer</p>
+                <ul class="experience_des">
+                  <li>
+                    Build websites from clients’ designs and requirements.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <h3 class="experience_heading">Education</h3>
+            <ol class="timeline">
+              <li class="experience_box">
+                <p class="experience_time">2014 - 2018</p>
+                <h3 class="experience_company">
+                  Ba Ria - Vung Tau University
+                </h3>
+                <p class="experience_position">Information Technology</p>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
+
       <section id="skills" class="skills">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <h2 class="section_title_bg">skills</h2>
-            <h3 class="section_title_main">skills</h3>
+            <div class="section_title_bg" aria-hidden="true">skills</div>
+            <h2 class="section_title_main">skills</h2>
           </div>
           <div class="section_content">
             <div class="skills_box">
               <div class="skills_box_icon">
-                <i class="fa-solid fa-laptop"></i>
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
               </div>
-              <h3 class="title">Work</h3>
-              <p class="text">
-                - Experience in about Html5 (Pug), Css3 (Sass/Scss), JavaScript,
-                jQuery, Bootstrap, Ajax, Json, Vanilla JavaScript.<br />
-                - Knowledge base of Asp.net, MySql, AngularJS, ReactJS,
-                React-Native. <br />
-                - Experience in task management on Redbooth, Jira.<br />
-                - Experience in source code management on Github, Bitbucket.<br />
-                - Experience use photoshop to design website, edit images.<br />
-                - English writing, reading and understanding documents.<br />
-              </p>
+              <h3 class="title">Frontend</h3>
+              <ul class="tags">
+                <li>HTML5</li>
+                <li>Pug</li>
+                <li>CSS3</li>
+                <li>Sass / SCSS</li>
+                <li>JavaScript</li>
+                <li>jQuery</li>
+                <li>Bootstrap</li>
+                <li>ReactJS</li>
+                <li>React Native</li>
+                <li>AngularJS</li>
+                <li>Ajax</li>
+                <li>JSON</li>
+              </ul>
+              <h4 class="subtitle">Backend basics</h4>
+              <ul class="tags">
+                <li>ASP.NET</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+              </ul>
             </div>
             <div class="skills_box">
               <div class="skills_box_icon">
-                <i class="fa-solid fa-user"></i>
+                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+              </div>
+              <h3 class="title">Tools</h3>
+              <ul class="tags">
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Bitbucket</li>
+                <li>Jira</li>
+                <li>Redbooth</li>
+                <li>Figma</li>
+                <li>Zeplin</li>
+                <li>Photoshop</li>
+              </ul>
+              <h4 class="subtitle">Language</h4>
+              <ul class="tags">
+                <li>English – reading &amp; writing technical documents</li>
+              </ul>
+            </div>
+            <div class="skills_box">
+              <div class="skills_box_icon">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
               </div>
               <h3 class="title">Personal</h3>
-              <p class="text">
-                - Honest, friendly, sociable, careful, focused at work. <br />
-                - Can proactively learn and gain necessary skills current or
-                future projects.
-              </p>
+              <ul class="list">
+                <li>Honest, friendly and sociable</li>
+                <li>Careful and focused at work</li>
+                <li>
+                  Proactively learns the skills needed for current and future
+                  projects
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
+
       <section id="works">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title">
-            <h2 class="section_title_bg">works</h2>
-            <h3 class="section_title_main">works</h3>
+            <div class="section_title_bg" aria-hidden="true">works</div>
+            <h2 class="section_title_main">works</h2>
           </div>
           <div class="section_content">
-            <div class="filters">
-              <ul>
-                <li class="active" data-filter="*">All</li>
-                <li data-filter=".corporate">Corporate</li>
-                <li data-filter=".personal">Personal</li>
-                <li data-filter=".agency">Agency</li>
-                <li data-filter=".portal">Portal</li>
-              </ul>
-            </div>
-            <div class="filters-content">
-              <div class="grid">
-                <div class="all corporate">
-                  <div class="item"></div>
-                </div>
-              </div>
-            </div>
+            <ul class="works_grid">
+              <li class="works_card">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <h3 class="works_card_title">Reqree</h3>
+                <a
+                  class="works_card_link"
+                  href="https://reqree-lp.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >reqree-lp.com
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="works_card">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <h3 class="works_card_title">Marubeni Cloud ICT Solution</h3>
+                <a
+                  class="works_card_link"
+                  href="https://marubeni-cloud-ict-solution.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >marubeni-cloud-ict-solution.com
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="works_card">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <h3 class="works_card_title">Kagura</h3>
+                <a
+                  class="works_card_link"
+                  href="https://www.kagura.co.jp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >kagura.co.jp
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="works_card">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <h3 class="works_card_title">Noukigu Hiroba</h3>
+                <a
+                  class="works_card_link"
+                  href="https://noukigu-hiroba.co.jp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >noukigu-hiroba.co.jp
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="works_card">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                <h3 class="works_card_title">Naver Expert</h3>
+                <a
+                  class="works_card_link"
+                  href="https://expert.naver.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >expert.naver.com
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+                ></a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
       <section id="contact">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title">
-            <h2 class="section_title_bg">contact</h2>
-            <h3 class="section_title_main">contact</h3>
+            <div class="section_title_bg" aria-hidden="true">contact</div>
+            <h2 class="section_title_main">contact</h2>
           </div>
           <div class="section_content">
             <div class="contact_box">
               <div class="contact_box_icon">
-                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
               </div>
               <p class="contact_box_title">Call me</p>
-              <p class="contact_box_content">+84 789 0798 90</p>
+              <p class="contact_box_content">
+                <a href="tel:+84789079890">+84 789 079 890</a>
+              </p>
             </div>
             <div class="contact_box">
               <div class="contact_box_icon">
-                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </div>
               <p class="contact_box_title">Email me</p>
               <p class="contact_box_content">
@@ -278,22 +464,40 @@
             </div>
             <div class="contact_box">
               <div class="contact_box_icon">
-                <i class="fa-solid fa-location-dot"></i>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
               </div>
               <p class="contact_box_title">Visit me</p>
               <p class="contact_box_content">Ba Ria - Vung Tau, Viet Nam</p>
             </div>
           </div>
           <form
+            class="contact_form"
             action="https://formsubmit.co/dvthanh277@gmail.com"
             method="POST"
           >
             <div class="form_box">
-              <input type="email" name="email" required placeholder="Email" />
-              <input type="text" name="name" required placeholder="Name" />
+              <label class="visually_hidden" for="form_email">Email</label>
+              <input
+                id="form_email"
+                type="email"
+                name="email"
+                required
+                placeholder="Email"
+                autocomplete="email"
+              />
+              <label class="visually_hidden" for="form_name">Name</label>
+              <input
+                id="form_name"
+                type="text"
+                name="name"
+                required
+                placeholder="Name"
+                autocomplete="name"
+              />
             </div>
-
+            <label class="visually_hidden" for="form_message">Message</label>
             <textarea
+              id="form_message"
               placeholder="Your Message"
               name="message"
               rows="10"
@@ -304,7 +508,20 @@
               name="_next"
               value="https://dvthanh277.github.io/resume/thanks.html"
             />
+            <input
+              type="hidden"
+              name="_subject"
+              value="New message from your resume website"
+            />
             <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="text"
+              name="_honey"
+              class="visually_hidden"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
 
             <button type="submit" id="submit_form" class="primary_button">
               Send message
@@ -312,17 +529,20 @@
           </form>
         </div>
       </section>
-    </div>
-    <script src="./js/jquery.min.js"></script>
-    <script src="https://unpkg.com/typeit@8.5.2/dist/index.umd.js"></script>
-    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/dixonandmoe/rellax@master/rellax.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init({
-        duration: 800,
-      });
-    </script>
-    <script src="./js/main.js"></script>
+    </main>
+
+    <a href="#home" class="back_to_top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </a>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/typeit@8.8.7/dist/index.umd.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
+    ></script>
+    <script defer src="./js/main.js"></script>
   </body>
 </html>

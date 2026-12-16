@@ -4,26 +4,16 @@ const postcss = require("gulp-postcss");
 const cssnano = require("cssnano");
 const browsersync = require("browser-sync").create();
 
-// Sass Task
+// Compile + minify SCSS (only entry files, not partials)
 function scssTask() {
-  return src("css/*.scss", { sourcemaps: true })
-    .pipe(sass())
+  return src(["css/*.scss", "!css/_*.scss"])
+    .pipe(sass().on("error", sass.logError))
     .pipe(postcss([cssnano()]))
     .pipe(dest("css"));
 }
 
-// Watch Task
-function watchTask() {
-  watch("*.html", browsersyncReload);
-  watch(["**/*.scss", "**/*.js"], series(scssTask, browsersyncReload));
-}
-
 function browsersyncServe(cb) {
-  browsersync.init({
-    server: {
-      baseDir: ".",
-    },
-  });
+  browsersync.init({ server: { baseDir: "." }, open: false });
   cb();
 }
 
@@ -32,5 +22,11 @@ function browsersyncReload(cb) {
   cb();
 }
 
-// Default Gulp Task
+function watchTask() {
+  watch("*.html", browsersyncReload);
+  watch("css/**/*.scss", series(scssTask, browsersyncReload));
+  watch("js/**/*.js", browsersyncReload);
+}
+
+exports.build = scssTask;
 exports.default = series(scssTask, browsersyncServe, watchTask);

@@ -1,58 +1,140 @@
-$(document).ready(function () {
-  var $smooth = $('a[href^="#"]');
+(function () {
+  "use strict";
 
-  $smooth.on("click", function () {
-    var speed = 800;
-    var href = $(this).attr("href");
-    var target = $(
-      href === "#top" || href === "#" || href === "" ? "html" : href
-    );
-    var position = target.offset().top;
-    if (!$("body html").is(":animated")) {
-      $("body,html").stop().animate({ scrollTop: position }, speed, "swing");
-    }
-    return false;
+  var BIRTH_DATE = new Date(1996, 6, 27); // 27/07/1996
+  var CAREER_START = new Date(2018, 11, 1); // 12/2018
+
+  function fullYearsSince(date) {
+    var now = new Date();
+    var years = now.getFullYear() - date.getFullYear();
+    var beforeAnniversary =
+      now.getMonth() < date.getMonth() ||
+      (now.getMonth() === date.getMonth() && now.getDate() < date.getDate());
+    return beforeAnniversary ? years - 1 : years;
+  }
+
+  function setText(selector, value) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.textContent = value;
+    });
+  }
+
+  var reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // Dynamic numbers
+  setText("#old", fullYearsSince(BIRTH_DATE));
+  setText("#years-ex", fullYearsSince(CAREER_START));
+  setText(".current-year", new Date().getFullYear());
+
+  // Mobile menu
+  var header = document.getElementById("header");
+  var toggle = document.querySelector(".header_toggle");
+
+  function setMenu(open) {
+    if (!header || !toggle) return;
+    header.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setMenu(!header.classList.contains("is-open"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
+
+  document.querySelectorAll(".header_menu a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setMenu(false);
+    });
   });
 
-  $(window).scroll(function () {
-    let scrollTop = $(window).scrollTop();
-    $(".header_menu li a").each(function (index, element) {
-      let target = $(this).attr("href");
-      let targetOffset = $(target).offset().top;
-      if (scrollTop >= targetOffset) {
-        $(".header_menu li a").each(function (index, element) {
-          $(this).removeClass("active");
-        });
-        $(this).addClass("active");
+  // Highlight the menu item of the section in view
+  var menuLinks = Array.prototype.slice.call(
+    document.querySelectorAll(".header_menu a")
+  );
+  var sections = menuLinks
+    .map(function (link) {
+      return document.querySelector(link.getAttribute("href"));
+    })
+    .filter(Boolean);
+
+  function setActive(id) {
+    menuLinks.forEach(function (link) {
+      var isActive = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("active", isActive);
+      if (isActive) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  var backToTop = document.querySelector(".back_to_top");
+  var ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    var scrollY = window.scrollY;
+    var probe = scrollY + window.innerHeight * 0.35;
+    var current = sections[0];
+
+    sections.forEach(function (section) {
+      if (section.offsetTop <= probe) current = section;
+    });
+    // At the very bottom the last section may never reach the probe line
+    if (
+      window.innerHeight + scrollY >=
+      document.documentElement.scrollHeight - 2
+    ) {
+      current = sections[sections.length - 1];
+    }
+    if (current) setActive(current.id);
+
+    if (backToTop) {
+      backToTop.classList.toggle("is-visible", scrollY > window.innerHeight);
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
+
+  // Contact form: prevent double submit and show progress
+  var form = document.querySelector(".contact_form");
+  if (form) {
+    form.addEventListener("submit", function () {
+      var button = form.querySelector("button[type=submit]");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending...";
       }
     });
-  });
-  $("#old").text(new Date().getFullYear() - 1996);
-  $("#years-ex").text(new Date().getFullYear() - 1996 - 24);
-  new TypeIt("#text_typing", {
-    speed: 120,
-    loop: true,
-  })
-    .type("Frontend Developer.", { delay: 750 })
-    .delete(null, { delay: 85 })
-    .type("Freelance Developer.", { delay: 750 })
-    .go();
+  }
 
-  $(".filters ul li").click(function () {
-    $(".filters ul li").removeClass("active");
-    $(this).addClass("active");
+  // Third-party libraries (loaded with defer, before this file)
+  if (window.AOS) {
+    window.AOS.init({ duration: 800, once: true, disable: reduceMotion });
+  }
 
-    var data = $(this).attr("data-filter");
-    $grid.isotope({
-      filter: data,
-    });
-  });
-
-  var $grid = $(".grid").isotope({
-    itemSelector: ".all",
-    percentPosition: true,
-    masonry: {
-      columnWidth: ".all",
-    },
-  });
-});
+  var typing = document.getElementById("text_typing");
+  if (typing && window.TypeIt && !reduceMotion) {
+    typing.textContent = "";
+    new window.TypeIt(typing, { speed: 120, loop: true })
+      .type("Frontend Developer.", { delay: 750 })
+      .delete(null, { delay: 85 })
+      .type("Freelance Developer.", { delay: 750 })
+      .go();
+  }
+})();
