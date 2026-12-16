@@ -121,15 +121,59 @@
   );
   onScroll();
 
-  // Contact form: prevent double submit and show progress
+  // Contact form: send with fetch (FormSubmit AJAX endpoint) and show the
+  // result inline. Without fetch it falls back to a normal POST + thanks.html.
   var form = document.querySelector(".contact_form");
-  if (form) {
-    form.addEventListener("submit", function () {
-      var button = form.querySelector("button[type=submit]");
-      if (button) {
-        button.disabled = true;
-        button.textContent = t("form.sending", "Sending...");
-      }
+  if (form && window.fetch && window.FormData) {
+    var button = form.querySelector("button[type=submit]");
+    var status = form.querySelector(".form_status");
+    var ajaxUrl = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+
+    var showStatus = function (type) {
+      if (!status) return;
+      status.hidden = false;
+      status.className = "form_status is-" + type;
+      status.setAttribute("data-i18n", "form." + type);
+      status.textContent = t("form." + type, "");
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+
+      button.disabled = true;
+      button.textContent = t("form.sending", "Sending...");
+      if (status) status.hidden = true;
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) {
+        if (key !== "_next") data[key] = value;
+      });
+
+      fetch(ajaxUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      })
+        .then(function (res) {
+          return res.json().then(function (json) {
+            if (!res.ok || String(json.success) !== "true") throw new Error();
+          });
+        })
+        .then(function () {
+          form.reset();
+          showStatus("success");
+        })
+        .catch(function () {
+          showStatus("error");
+        })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = t("form.send", "Send message");
+        });
     });
   }
 
@@ -162,11 +206,58 @@
     typeIt.go();
   }
 
+  // Theme (initial value is set by the inline script in <head>)
+  var themeToggle = document.querySelector(".theme_toggle");
+  var root = document.documentElement;
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function updateThemeLabel() {
+    if (!themeToggle) return;
+    themeToggle.setAttribute(
+      "aria-label",
+      currentTheme() === "dark"
+        ? t("theme.toLight", "Switch to light mode")
+        : t("theme.toDark", "Switch to dark mode")
+    );
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {
+        /* not remembered */
+      }
+      updateThemeLabel();
+    });
+  }
+
+  // Follow the system setting until the visitor picks a theme
+  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  var onSystemTheme = function (e) {
+    var saved = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch (err) {
+      /* ignore */
+    }
+    if (saved) return;
+    root.setAttribute("data-theme", e.matches ? "dark" : "light");
+    updateThemeLabel();
+  };
+  if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemTheme);
+
   // Language
   if (i18n) {
     i18n.onChange(function () {
       fillNumbers();
       startTyping();
+      updateThemeLabel();
       setMenu(header ? header.classList.contains("is-open") : false);
     });
     i18n.init(); // applies the saved language and triggers the handler above

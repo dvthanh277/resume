@@ -24,6 +24,8 @@
       "menu.open": "Open menu",
       "menu.close": "Close menu",
       backTop: "Back to top",
+      "theme.toDark": "Switch to dark mode",
+      "theme.toLight": "Switch to light mode",
 
       "nav.home": "Home",
       "nav.about": "About me",
@@ -78,6 +80,30 @@
         "Proactively learns the skills needed for current and future projects",
 
       "works.title": "Works",
+      "works.filter": "Filter projects",
+      "works.all": "All",
+      "works.cat.landing": "Landing page",
+      "works.cat.corporate": "Corporate",
+      "works.cat.webapp": "Web app",
+      "works.more": "View details",
+      "works.desc.kagura":
+        "Website for Kagura, a Japanese furniture maker – product catalogue, showroom list, catalogue requests and visit booking.",
+      "works.desc.noukigu":
+        "Website for Noukigu Hiroba, a Japanese service that buys used farm machinery, with quick price quotes via LINE.",
+      "works.desc.naver":
+        "Naver Expert – a Korean platform where users book paid consultations with experts in many fields.",
+      "works.desc.reqree":
+        "Landing page for a Japanese client, built from a Photoshop design.",
+      "works.desc.marubeni":
+        "Landing page introducing a cloud & ICT solution service for a Japanese client.",
+      "client.japan": "Japan",
+      "client.korea": "Korea",
+      "modal.close": "Close",
+      "modal.company": "Company",
+      "modal.role": "Role",
+      "modal.client": "Client",
+      "modal.visit": "Visit website",
+      "modal.offline": "This website is no longer online.",
 
       "contact.title": "Contact",
       "contact.call": "Call me",
@@ -89,6 +115,10 @@
       "form.message": "Your Message",
       "form.send": "Send message",
       "form.sending": "Sending...",
+      "form.success":
+        "Thanks! Your message has been sent. I’ll get back to you soon.",
+      "form.error":
+        "Sorry, the message could not be sent. Please try again or email me directly.",
 
       "thanks.title":
         'Hi,<span class="title_style">Thanks for <br />submitting!</span>',
@@ -104,6 +134,8 @@
       "menu.open": "Mở menu",
       "menu.close": "Đóng menu",
       backTop: "Lên đầu trang",
+      "theme.toDark": "Chuyển sang giao diện tối",
+      "theme.toLight": "Chuyển sang giao diện sáng",
 
       "nav.home": "Trang chủ",
       "nav.about": "Giới thiệu",
@@ -159,6 +191,30 @@
         "Chủ động học hỏi các kỹ năng cần thiết cho dự án hiện tại và tương lai",
 
       "works.title": "Dự án",
+      "works.filter": "Lọc dự án",
+      "works.all": "Tất cả",
+      "works.cat.landing": "Landing page",
+      "works.cat.corporate": "Doanh nghiệp",
+      "works.cat.webapp": "Web app",
+      "works.more": "Xem chi tiết",
+      "works.desc.kagura":
+        "Website cho Kagura, hãng nội thất Nhật Bản – danh mục sản phẩm, danh sách showroom, đăng ký nhận catalogue và đặt lịch tham quan.",
+      "works.desc.noukigu":
+        "Website cho Noukigu Hiroba, dịch vụ thu mua máy nông nghiệp cũ tại Nhật Bản, báo giá nhanh qua LINE.",
+      "works.desc.naver":
+        "Naver Expert – nền tảng của Hàn Quốc giúp người dùng đặt lịch tư vấn trả phí với chuyên gia ở nhiều lĩnh vực.",
+      "works.desc.reqree":
+        "Landing page cho khách hàng Nhật Bản, dựng từ thiết kế Photoshop.",
+      "works.desc.marubeni":
+        "Landing page giới thiệu dịch vụ giải pháp cloud & ICT cho khách hàng Nhật Bản.",
+      "client.japan": "Nhật Bản",
+      "client.korea": "Hàn Quốc",
+      "modal.close": "Đóng",
+      "modal.company": "Công ty",
+      "modal.role": "Vai trò",
+      "modal.client": "Khách hàng",
+      "modal.visit": "Xem website",
+      "modal.offline": "Website này hiện không còn hoạt động.",
 
       "contact.title": "Liên hệ",
       "contact.call": "Gọi cho mình",
@@ -170,6 +226,10 @@
       "form.message": "Lời nhắn của bạn",
       "form.send": "Gửi tin nhắn",
       "form.sending": "Đang gửi...",
+      "form.success":
+        "Cảm ơn bạn! Tin nhắn đã được gửi, mình sẽ phản hồi sớm.",
+      "form.error":
+        "Xin lỗi, chưa gửi được tin nhắn. Bạn thử lại hoặc email trực tiếp cho mình nhé.",
 
       "thanks.title":
         'Xin chào,<span class="title_style">Cảm ơn bạn <br />đã gửi tin!</span>',

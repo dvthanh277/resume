@@ -47,6 +47,18 @@
       }
     </script>
 
+    <script>
+      // Apply the saved / system theme before first paint (no flash)
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -100,6 +112,15 @@
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </nav>
+        <div class="header_settings">
+        <button
+          type="button"
+          class="theme_toggle"
+          aria-label="Switch to dark mode"
+        >
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
         <div
           class="lang_switch"
           role="group"
@@ -112,6 +133,7 @@
           <button type="button" data-lang="vi" aria-pressed="false" lang="vi">
             VI
           </button>
+        </div>
         </div>
         <div class="footer">
           <ul class="footer_social">
@@ -385,66 +407,82 @@
             <h2 class="section_title_main" data-i18n="works.title">works</h2>
           </div>
           <div class="section_content">
+            <div
+              class="works_filters"
+              role="group"
+              aria-label="Filter projects"
+              data-i18n-aria="works.filter"
+            >
+              <button type="button" data-filter="all" aria-pressed="true" data-i18n="works.all">All</button>
+              <button type="button" data-filter="landing" aria-pressed="false" data-i18n="works.cat.landing">Landing page</button>
+              <button type="button" data-filter="corporate" aria-pressed="false" data-i18n="works.cat.corporate">Corporate</button>
+              <button type="button" data-filter="webapp" aria-pressed="false" data-i18n="works.cat.webapp">Web app</button>
+            </div>
             <ul class="works_grid">
-              <li class="works_card">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                <h3 class="works_card_title">Reqree</h3>
-                <a
-                  class="works_card_link"
-                  href="https://reqree-lp.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >reqree-lp.com
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                ></a>
+              <li class="works_card" data-category="corporate">
+                <div class="works_card_thumb">
+                  <img src="./images/works/kagura.webp" alt="" width="800" height="500" loading="lazy" />
+                </div>
+                <div class="works_card_body">
+                  <p class="works_card_cat" data-i18n="works.cat.corporate">Corporate</p>
+                  <h3 class="works_card_title">Kagura</h3>
+                  <button type="button" class="works_card_open" data-project="kagura">
+                    <span data-i18n="works.more">View details</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </li>
-              <li class="works_card">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                <h3 class="works_card_title">Marubeni Cloud ICT Solution</h3>
-                <a
-                  class="works_card_link"
-                  href="https://marubeni-cloud-ict-solution.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >marubeni-cloud-ict-solution.com
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                ></a>
+              <li class="works_card" data-category="corporate">
+                <div class="works_card_thumb">
+                  <img src="./images/works/noukigu.webp" alt="" width="800" height="500" loading="lazy" />
+                </div>
+                <div class="works_card_body">
+                  <p class="works_card_cat" data-i18n="works.cat.corporate">Corporate</p>
+                  <h3 class="works_card_title">Noukigu Hiroba</h3>
+                  <button type="button" class="works_card_open" data-project="noukigu">
+                    <span data-i18n="works.more">View details</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </li>
-              <li class="works_card">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                <h3 class="works_card_title">Kagura</h3>
-                <a
-                  class="works_card_link"
-                  href="https://www.kagura.co.jp/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >kagura.co.jp
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                ></a>
+              <li class="works_card" data-category="webapp">
+                <div class="works_card_thumb">
+                  <img src="./images/works/naver.webp" alt="" width="800" height="500" loading="lazy" />
+                </div>
+                <div class="works_card_body">
+                  <p class="works_card_cat" data-i18n="works.cat.webapp">Web app</p>
+                  <h3 class="works_card_title">Naver Expert</h3>
+                  <button type="button" class="works_card_open" data-project="naver">
+                    <span data-i18n="works.more">View details</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </li>
-              <li class="works_card">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                <h3 class="works_card_title">Noukigu Hiroba</h3>
-                <a
-                  class="works_card_link"
-                  href="https://noukigu-hiroba.co.jp/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >noukigu-hiroba.co.jp
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                ></a>
+              <li class="works_card" data-category="landing">
+                <div class="works_card_thumb">
+                  <span class="works_card_placeholder" aria-hidden="true">R</span>
+                </div>
+                <div class="works_card_body">
+                  <p class="works_card_cat" data-i18n="works.cat.landing">Landing page</p>
+                  <h3 class="works_card_title">Reqree</h3>
+                  <button type="button" class="works_card_open" data-project="reqree">
+                    <span data-i18n="works.more">View details</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </li>
-              <li class="works_card">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                <h3 class="works_card_title">Naver Expert</h3>
-                <a
-                  class="works_card_link"
-                  href="https://expert.naver.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >expert.naver.com
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
-                ></a>
+              <li class="works_card" data-category="landing">
+                <div class="works_card_thumb">
+                  <span class="works_card_placeholder" aria-hidden="true">MC</span>
+                </div>
+                <div class="works_card_body">
+                  <p class="works_card_cat" data-i18n="works.cat.landing">Landing page</p>
+                  <h3 class="works_card_title">Marubeni Cloud ICT Solution</h3>
+                  <button type="button" class="works_card_open" data-project="marubeni">
+                    <span data-i18n="works.more">View details</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
               </li>
             </ul>
           </div>
@@ -543,10 +581,54 @@
             <button type="submit" id="submit_form" class="primary_button" data-i18n="form.send">
               Send message
             </button>
+            <p class="form_status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </section>
     </main>
+
+    <dialog class="project_modal" aria-labelledby="project_modal_title">
+      <button
+        type="button"
+        class="project_modal_close"
+        aria-label="Close"
+        data-i18n-aria="modal.close"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="project_modal_media"></div>
+      <div class="project_modal_body">
+        <p class="project_modal_cat"></p>
+        <h3 class="project_modal_title" id="project_modal_title"></h3>
+        <p class="project_modal_desc"></p>
+        <dl class="project_modal_meta">
+          <div>
+            <dt data-i18n="modal.company">Company</dt>
+            <dd data-field="company"></dd>
+          </div>
+          <div>
+            <dt data-i18n="modal.role">Role</dt>
+            <dd data-field="role"></dd>
+          </div>
+          <div>
+            <dt data-i18n="modal.client">Client</dt>
+            <dd data-field="client"></dd>
+          </div>
+        </dl>
+        <ul class="tags project_modal_tech"></ul>
+        <a
+          class="primary_button project_modal_link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="modal.visit">Visit website</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <p class="project_modal_offline" data-i18n="modal.offline" hidden>
+          This website is no longer online.
+        </p>
+      </div>
+    </dialog>
 
     <a href="#home" class="back_to_top" aria-label="Back to top" data-i18n-aria="backTop">
       <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
@@ -561,6 +643,7 @@
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
     ></script>
     <script defer src="./js/i18n.js"></script>
+    <script defer src="./js/works.js"></script>
     <script defer src="./js/main.js"></script>
   </body>
 </html>
