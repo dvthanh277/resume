@@ -64,11 +64,11 @@
     <link rel="stylesheet" href="./css/layout.css" />
   </head>
 
-  <body>
-    <a class="skip_link" href="#content">Skip to content</a>
+  <body data-i18n-title="meta.title">
+    <a class="skip_link" href="#content" data-i18n="skip">Skip to content</a>
 
     <header class="header" id="header">
-      <a class="header_logo" href="#home" aria-label="Back to top">
+      <a class="header_logo" href="#home" aria-label="Back to top" data-i18n-aria="backTop">
         <img
           src="./images/avabio.webp"
           alt="Do Van Thanh"
@@ -82,6 +82,7 @@
         class="header_toggle"
         type="button"
         aria-label="Open menu"
+        data-i18n-aria="menu.open"
         aria-expanded="false"
         aria-controls="header_nav"
       >
@@ -91,14 +92,27 @@
       <div class="header_nav" id="header_nav">
         <nav aria-label="Main">
           <ul class="header_menu">
-            <li><a class="active" href="#home">Home</a></li>
-            <li><a href="#about">About me</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#works">Works</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a class="active" href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" data-i18n="nav.about">About me</a></li>
+            <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+            <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a href="#works" data-i18n="nav.works">Works</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </nav>
+        <div
+          class="lang_switch"
+          role="group"
+          aria-label="Language"
+          data-i18n-aria="lang.label"
+        >
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">
+            EN
+          </button>
+          <button type="button" data-lang="vi" aria-pressed="false" lang="vi">
+            VI
+          </button>
+        </div>
         <div class="footer">
           <ul class="footer_social">
             <li>
@@ -143,16 +157,16 @@
       <section id="home">
         <div class="wrapper">
           <div class="home_text" data-aos="fade-down">
-            <h1 class="home_title">
-              Hi,
-              <span class="title_style">My name is <br />DO VAN THANH</span>
+            <h1 class="home_title" data-i18n="home.title">
+              Hi,<span class="title_style">My name is <br />DO VAN THANH</span>
             </h1>
             <p class="home_subtitle">
-              I'm a <span id="text_typing">Frontend Developer.</span>
+              <span data-i18n="home.iam">I'm a</span>
+              <span id="text_typing">Frontend Developer.</span>
             </p>
-            <p class="home_thanks">Thank you for visiting my profile.</p>
+            <p class="home_thanks" data-i18n="home.thanks">Thank you for visiting my profile.</p>
             <a href="#about" class="home_link"
-              >A little about me
+              ><span data-i18n="home.link">A little about me</span>
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
             ></a>
           </div>
@@ -167,7 +181,7 @@
           </div>
         </div>
         <div class="home_mouse_icon">
-          <a href="#about" aria-label="Scroll to About me">
+          <a href="#about" aria-label="Scroll to About me" data-i18n-aria="home.scroll">
             <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
           </a>
         </div>
@@ -176,8 +190,8 @@
       <section id="about">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <div class="section_title_bg" aria-hidden="true">About me</div>
-            <h2 class="section_title_main">About Me</h2>
+            <div class="section_title_bg" aria-hidden="true" data-i18n="about.title">About me</div>
+            <h2 class="section_title_main" data-i18n="about.title">About Me</h2>
           </div>
           <div class="section_content">
             <div class="box1">
@@ -190,8 +204,8 @@
               />
             </div>
             <div class="box2">
-              <p class="text_title">Hello!</p>
-              <p class="text">
+              <p class="text_title" data-i18n="about.hello">Hello!</p>
+              <p class="text" data-i18n="about.text">
                 I’m Do Van Thanh, <span id="old">30</span> years old, living in
                 Vung Tau, Vietnam. I graduated in Information Technology from Ba
                 Ria - Vung Tau University. I’m a Frontend Developer with over
@@ -205,7 +219,7 @@
                 class="primary_button download_cv_btn"
               >
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
-                <span>Download CV</span>
+                <span data-i18n="about.download">Download CV</span>
               </a>
             </div>
           </div>
@@ -215,22 +229,22 @@
       <section id="experience" class="experience">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <div class="section_title_bg" aria-hidden="true">experience</div>
-            <h2 class="section_title_main">experience</h2>
+            <div class="section_title_bg" aria-hidden="true" data-i18n="exp.title">experience</div>
+            <h2 class="section_title_main" data-i18n="exp.title">experience</h2>
           </div>
           <div class="section_content">
             <ol class="timeline">
               <li class="experience_box">
-                <p class="experience_time">4/2022 - Present</p>
+                <p class="experience_time">4/2022 - <span data-i18n="exp.present">Present</span></p>
                 <h3 class="experience_company">Aiara Corp</h3>
                 <p class="experience_position">Frontend Developer</p>
                 <ul class="experience_des">
-                  <li>
+                  <li data-i18n="exp.aiara1">
                     Developed websites and mobile apps for Korean clients,
                     turning Zeplin, Figma and Photoshop designs into interfaces
                     with HTML, CSS/Sass, JavaScript, ReactJS and React Native.
                   </li>
-                  <li>
+                  <li data-i18n="exp.aiara2">
                     Integrated APIs to load and update data and power features
                     across the websites and apps.
                   </li>
@@ -241,15 +255,15 @@
                 <h3 class="experience_company">Hutchison Ports SITV</h3>
                 <p class="experience_position">Software Development Engineer</p>
                 <ul class="experience_des">
-                  <li>
+                  <li data-i18n="exp.hut1">
                     Built and maintained internal websites and software for
                     Hutchison Ports.
                   </li>
-                  <li>
+                  <li data-i18n="exp.hut2">
                     Integrated APIs and built user interfaces with AngularJS,
                     HTML, CSS/Sass, jQuery and Bootstrap.
                   </li>
-                  <li>Supported users, shipped updates and fixed bugs.</li>
+                  <li data-i18n="exp.hut3">Supported users, shipped updates and fixed bugs.</li>
                 </ul>
               </li>
               <li class="experience_box">
@@ -257,36 +271,36 @@
                 <h3 class="experience_company">SEEC Viet Nam</h3>
                 <p class="experience_position">Frontend Developer</p>
                 <ul class="experience_des">
-                  <li>
+                  <li data-i18n="exp.seec1">
                     Built landing pages for Japanese clients from Photoshop
                     (PSD) designs using HTML/Pug, CSS/Sass, JavaScript/jQuery
                     and PHP.
                   </li>
-                  <li>
+                  <li data-i18n="exp.seec2">
                     Updated site images and content based on client requests.
                   </li>
                 </ul>
               </li>
               <li class="experience_box">
-                <p class="experience_time">Ongoing</p>
+                <p class="experience_time" data-i18n="exp.ongoing">Ongoing</p>
                 <h3 class="experience_company">Freelancer</h3>
                 <p class="experience_position">Frontend Developer</p>
                 <ul class="experience_des">
-                  <li>
+                  <li data-i18n="exp.free1">
                     Build websites from clients’ designs and requirements.
                   </li>
                 </ul>
               </li>
             </ol>
 
-            <h3 class="experience_heading">Education</h3>
+            <h3 class="experience_heading" data-i18n="exp.education">Education</h3>
             <ol class="timeline">
               <li class="experience_box">
                 <p class="experience_time">2014 - 2018</p>
-                <h3 class="experience_company">
+                <h3 class="experience_company" data-i18n="exp.university">
                   Ba Ria - Vung Tau University
                 </h3>
-                <p class="experience_position">Information Technology</p>
+                <p class="experience_position" data-i18n="exp.major">Information Technology</p>
               </li>
             </ol>
           </div>
@@ -296,8 +310,8 @@
       <section id="skills" class="skills">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title light">
-            <div class="section_title_bg" aria-hidden="true">skills</div>
-            <h2 class="section_title_main">skills</h2>
+            <div class="section_title_bg" aria-hidden="true" data-i18n="skills.title">skills</div>
+            <h2 class="section_title_main" data-i18n="skills.title">skills</h2>
           </div>
           <div class="section_content">
             <div class="skills_box">
@@ -319,7 +333,7 @@
                 <li>Ajax</li>
                 <li>JSON</li>
               </ul>
-              <h4 class="subtitle">Backend basics</h4>
+              <h4 class="subtitle" data-i18n="skills.backend">Backend basics</h4>
               <ul class="tags">
                 <li>ASP.NET</li>
                 <li>PHP</li>
@@ -330,7 +344,7 @@
               <div class="skills_box_icon">
                 <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
               </div>
-              <h3 class="title">Tools</h3>
+              <h3 class="title" data-i18n="skills.tools">Tools</h3>
               <ul class="tags">
                 <li>Git</li>
                 <li>GitHub</li>
@@ -341,20 +355,20 @@
                 <li>Zeplin</li>
                 <li>Photoshop</li>
               </ul>
-              <h4 class="subtitle">Language</h4>
+              <h4 class="subtitle" data-i18n="skills.language">Language</h4>
               <ul class="tags">
-                <li>English – reading &amp; writing technical documents</li>
+                <li data-i18n="skills.english">English – reading &amp; writing technical documents</li>
               </ul>
             </div>
             <div class="skills_box">
               <div class="skills_box_icon">
                 <i class="fa-solid fa-user" aria-hidden="true"></i>
               </div>
-              <h3 class="title">Personal</h3>
+              <h3 class="title" data-i18n="skills.personal">Personal</h3>
               <ul class="list">
-                <li>Honest, friendly and sociable</li>
-                <li>Careful and focused at work</li>
-                <li>
+                <li data-i18n="skills.p1">Honest, friendly and sociable</li>
+                <li data-i18n="skills.p2">Careful and focused at work</li>
+                <li data-i18n="skills.p3">
                   Proactively learns the skills needed for current and future
                   projects
                 </li>
@@ -367,8 +381,8 @@
       <section id="works">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title">
-            <div class="section_title_bg" aria-hidden="true">works</div>
-            <h2 class="section_title_main">works</h2>
+            <div class="section_title_bg" aria-hidden="true" data-i18n="works.title">works</div>
+            <h2 class="section_title_main" data-i18n="works.title">works</h2>
           </div>
           <div class="section_content">
             <ul class="works_grid">
@@ -440,15 +454,15 @@
       <section id="contact">
         <div class="wrapper" data-aos="fade-up">
           <div class="section_title">
-            <div class="section_title_bg" aria-hidden="true">contact</div>
-            <h2 class="section_title_main">contact</h2>
+            <div class="section_title_bg" aria-hidden="true" data-i18n="contact.title">contact</div>
+            <h2 class="section_title_main" data-i18n="contact.title">contact</h2>
           </div>
           <div class="section_content">
             <div class="contact_box">
               <div class="contact_box_icon">
                 <i class="fa-solid fa-phone" aria-hidden="true"></i>
               </div>
-              <p class="contact_box_title">Call me</p>
+              <p class="contact_box_title" data-i18n="contact.call">Call me</p>
               <p class="contact_box_content">
                 <a href="tel:+84789079890">+84 789 079 890</a>
               </p>
@@ -457,7 +471,7 @@
               <div class="contact_box_icon">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </div>
-              <p class="contact_box_title">Email me</p>
+              <p class="contact_box_title" data-i18n="contact.email">Email me</p>
               <p class="contact_box_content">
                 <a href="mailto:dvthanh277@gmail.com">dvthanh277@gmail.com</a>
               </p>
@@ -466,8 +480,8 @@
               <div class="contact_box_icon">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
               </div>
-              <p class="contact_box_title">Visit me</p>
-              <p class="contact_box_content">Ba Ria - Vung Tau, Viet Nam</p>
+              <p class="contact_box_title" data-i18n="contact.visit">Visit me</p>
+              <p class="contact_box_content" data-i18n="contact.address">Ba Ria - Vung Tau, Viet Nam</p>
             </div>
           </div>
           <form
@@ -476,29 +490,32 @@
             method="POST"
           >
             <div class="form_box">
-              <label class="visually_hidden" for="form_email">Email</label>
+              <label class="visually_hidden" for="form_email" data-i18n="form.email">Email</label>
               <input
                 id="form_email"
                 type="email"
                 name="email"
                 required
                 placeholder="Email"
+                data-i18n-placeholder="form.email"
                 autocomplete="email"
               />
-              <label class="visually_hidden" for="form_name">Name</label>
+              <label class="visually_hidden" for="form_name" data-i18n="form.name">Name</label>
               <input
                 id="form_name"
                 type="text"
                 name="name"
                 required
                 placeholder="Name"
+                data-i18n-placeholder="form.name"
                 autocomplete="name"
               />
             </div>
-            <label class="visually_hidden" for="form_message">Message</label>
+            <label class="visually_hidden" for="form_message" data-i18n="form.message">Message</label>
             <textarea
               id="form_message"
               placeholder="Your Message"
+              data-i18n-placeholder="form.message"
               name="message"
               rows="10"
               required
@@ -523,7 +540,7 @@
               aria-hidden="true"
             />
 
-            <button type="submit" id="submit_form" class="primary_button">
+            <button type="submit" id="submit_form" class="primary_button" data-i18n="form.send">
               Send message
             </button>
           </form>
@@ -531,7 +548,7 @@
       </section>
     </main>
 
-    <a href="#home" class="back_to_top" aria-label="Back to top">
+    <a href="#home" class="back_to_top" aria-label="Back to top" data-i18n-aria="backTop">
       <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </a>
 
@@ -543,6 +560,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
     ></script>
+    <script defer src="./js/i18n.js"></script>
     <script defer src="./js/main.js"></script>
   </body>
 </html>

@@ -23,10 +23,17 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // Dynamic numbers
-  setText("#old", fullYearsSince(BIRTH_DATE));
-  setText("#years-ex", fullYearsSince(CAREER_START));
-  setText(".current-year", new Date().getFullYear());
+  var i18n = window.I18N;
+  function t(key, fallback) {
+    return i18n ? i18n.t(key) : fallback;
+  }
+
+  // Dynamic numbers (re-run after a language switch rewrites the text)
+  function fillNumbers() {
+    setText("#old", fullYearsSince(BIRTH_DATE));
+    setText("#years-ex", fullYearsSince(CAREER_START));
+    setText(".current-year", new Date().getFullYear());
+  }
 
   // Mobile menu
   var header = document.getElementById("header");
@@ -36,7 +43,10 @@
     if (!header || !toggle) return;
     header.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.setAttribute(
+      "aria-label",
+      open ? t("menu.close", "Close menu") : t("menu.open", "Open menu")
+    );
   }
 
   if (toggle) {
@@ -118,7 +128,7 @@
       var button = form.querySelector("button[type=submit]");
       if (button) {
         button.disabled = true;
-        button.textContent = "Sending...";
+        button.textContent = t("form.sending", "Sending...");
       }
     });
   }
@@ -128,13 +138,40 @@
     window.AOS.init({ duration: 800, once: true, disable: reduceMotion });
   }
 
+  // Typing effect, restarted with the right phrases on language change
   var typing = document.getElementById("text_typing");
-  if (typing && window.TypeIt && !reduceMotion) {
+  var typeIt = null;
+
+  function startTyping() {
+    if (!typing) return;
+    var phrases = t("home.typing", ["Frontend Developer.", "Freelance Developer."]);
+
+    if (typeIt) {
+      typeIt.destroy();
+      typeIt = null;
+    }
+    typing.textContent = phrases[0];
+    if (!window.TypeIt || reduceMotion) return;
+
     typing.textContent = "";
-    new window.TypeIt(typing, { speed: 120, loop: true })
-      .type("Frontend Developer.", { delay: 750 })
-      .delete(null, { delay: 85 })
-      .type("Freelance Developer.", { delay: 750 })
-      .go();
+    typeIt = new window.TypeIt(typing, { speed: 120, loop: true });
+    phrases.forEach(function (phrase, i) {
+      if (i > 0) typeIt.delete(null, { delay: 85 });
+      typeIt.type(phrase, { delay: 750 });
+    });
+    typeIt.go();
+  }
+
+  // Language
+  if (i18n) {
+    i18n.onChange(function () {
+      fillNumbers();
+      startTyping();
+      setMenu(header ? header.classList.contains("is-open") : false);
+    });
+    i18n.init(); // applies the saved language and triggers the handler above
+  } else {
+    fillNumbers();
+    startTyping();
   }
 })();

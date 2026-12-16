@@ -29,6 +29,10 @@ and commit `css/layout.css` before pushing.
 
 ## Updating content
 
+- Texts are in English (default) and Vietnamese. English is written in the
+  HTML; both languages live in `js/i18n.js`. When you change a text, update it
+  in `index.html` and in both `en` and `vi` in `js/i18n.js`
+  (elements are linked by `data-i18n="key"`).
 - Age and years of experience are calculated in `js/main.js`
   (`BIRTH_DATE`, `CAREER_START`).
 - When replacing the CV, keep the file name
